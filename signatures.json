@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "setVersion": 2,
+  "minAppVersion": 1,
+  "families": [
+    {
+      "id": "plaud.note_pro",
+      "vendor": "Plaud",
+      "displayName": "Plaud Note Pro",
+      "category": "ai_voice_recorder",
+      "icon": "recorder_card",
+      "hardwareFilter": { "serviceUuid16": "504C" },
+      "match": {
+        "all": [
+          { "serviceUuid16": "504C" },
+          { "manufacturer": { "id": "005D" } }
+        ],
+        "any": [
+          { "localNameRegex": "^Plaud Note Pro$" }
+        ]
+      },
+      "behavior": {
+        "advertisesWhenConnected": false,
+        "addressType": "static_random",
+        "typicalIntervalMs": 1500
+      },
+      "notes": "Captured 2026-10-30. UUID 0x504C ('PL') and Realtek company 0x005D in the primary ADV; name only in the scan response."
+    },
+    {
+      "id": "plaud.notepin_s",
+      "vendor": "Plaud",
+      "displayName": "Plaud NotePin S",
+      "category": "ai_voice_recorder",
+      "icon": "recorder_pin",
+      "hardwareFilter": { "serviceUuid16": "504C" },
+      "match": {
+        "all": [
+          { "serviceUuid16": "504C" },
+          { "manufacturer": { "id": "005D" } }
+        ],
+        "any": [
+          { "localNameRegex": "^Plaud NotePin" }
+        ]
+      },
+      "behavior": {
+        "advertisesWhenConnected": false
+      },
+      "notes": "Added 2026-11-20 via remote update. Name as listed by the owner phone; advertisement not captured yet, so the UUID and company are assumed to match the Note Pro."
+    },
+    {
+      "id": "plaud.generic",
+      "vendor": "Plaud",
+      "displayName": "Plaud recorder",
+      "category": "ai_voice_recorder",
+      "icon": "recorder_card",
+      "hardwareFilter": { "serviceUuid16": "504C" },
+      "match": {
+        "all": [
+          { "serviceUuid16": "504C", "manufacturer": { "id": "005D" } }
+        ]
+      },
+      "behavior": {
+        "advertisesWhenConnected": false
+      },
+      "notes": "Fallback for Plaud devices without a recognized name (scan response missed, or other models). Assumes other models share UUID 0x504C + company 0x005D; unverified until e.g. the NotePin S is captured."
+    }
+  ]
+}
