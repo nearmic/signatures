@@ -1,0 +1,2 @@
+# The app verifies an Ed25519 signature over the exact bytes: never convert line endings.
+* -text
