@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "setVersion": 2,
+  "setVersion": 3,
   "minAppVersion": 1,
   "families": [
     {
@@ -32,20 +32,21 @@
       "displayName": "Plaud NotePin S",
       "category": "ai_voice_recorder",
       "icon": "recorder_pin",
-      "hardwareFilter": { "serviceUuid16": "504C" },
+      "hardwareFilter": { "manufacturer": { "id": "005D" } },
       "match": {
         "all": [
-          { "serviceUuid16": "504C" },
           { "manufacturer": { "id": "005D" } }
         ],
         "any": [
-          { "localNameRegex": "^Plaud NotePin" }
+          { "localNameRegex": "^Plaud NotePin" },
+          { "manufacturer": { "id": "005D", "dataPrefix": "0456" } }
         ]
       },
       "behavior": {
-        "advertisesWhenConnected": false
+        "advertisesWhenConnected": false,
+        "addressType": "resolvable_private"
       },
-      "notes": "Added 2026-11-20 via remote update. Name as listed by the owner phone; advertisement not captured yet, so the UUID and company are assumed to match the Note Pro."
+      "notes": "Captured 2026-11-25 with nRF Connect. Unlike the Note Pro it advertises no service UUID: only Realtek company 0x005D (data starting 0456) in the primary ADV, name in the scan response. 0x005D is the generic Realtek id, so the hardware filter is broad and stage 2 needs the name or the 0456 prefix. Address 42:... is resolvable private and probably rotates."
     },
     {
       "id": "plaud.generic",
@@ -62,7 +63,7 @@
       "behavior": {
         "advertisesWhenConnected": false
       },
-      "notes": "Fallback for Plaud devices without a recognized name (scan response missed, or other models). Assumes other models share UUID 0x504C + company 0x005D; unverified until e.g. the NotePin S is captured."
+      "notes": "Fallback for Plaud devices with UUID 0x504C + company 0x005D but no recognized name (scan response missed, or other models). The NotePin S does not advertise 0x504C and has its own family."
     }
   ]
 }
